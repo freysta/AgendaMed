@@ -25,7 +25,16 @@
             }
             else
             {
-                <TabelaMedicos Medicos="medicos" />
+                <CampoBusca @bind-Valor="busca" Placeholder="Buscar por nome, especialidade ou CRM..." />
+
+                @if (MedicosFiltrados.Count == 0)
+                {
+                    <p class="text-muted text-center py-4 mb-0">Nenhum médico encontrado para "@busca".</p>
+                }
+                else
+                {
+                    <TabelaMedicos Medicos="MedicosFiltrados" />
+                }
             }
         </Cartao>
     </div>
@@ -33,7 +42,15 @@
 
 @code {
     private List<Medico> medicos = new();
+    private string busca = "";
     private string? mensagem;
+
+    private List<Medico> MedicosFiltrados => string.IsNullOrWhiteSpace(busca)
+        ? medicos
+        : medicos.Where(m =>
+            m.Nome.Contains(busca, StringComparison.OrdinalIgnoreCase) ||
+            m.Especialidade.Contains(busca, StringComparison.OrdinalIgnoreCase) ||
+            m.Crm.Contains(busca, StringComparison.OrdinalIgnoreCase)).ToList();
 
     protected override async Task OnInitializedAsync()
     {
