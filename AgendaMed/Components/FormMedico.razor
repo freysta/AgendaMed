@@ -1,0 +1,36 @@
+<EditForm Model="medico" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label" for="form-med-nome">Nome</label>
+        <InputText id="form-med-nome" class="form-control" @bind-Value="medico.Nome" />
+        <ValidationMessage For="@(() => medico.Nome)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-med-crm">CRM</label>
+        <InputText id="form-med-crm" class="form-control" placeholder="123456/RO" @bind-Value="medico.Crm" />
+        <ValidationMessage For="@(() => medico.Crm)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-med-esp">Especialidade</label>
+        <InputText id="form-med-esp" class="form-control" @bind-Value="medico.Especialidade" />
+        <ValidationMessage For="@(() => medico.Especialidade)" class="text-danger" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar médico</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public EventCallback<Medico> OnSalvar { get; set; }
+
+    private Medico medico = new();
+
+    private async Task HandleValidSubmit()
+    {
+        await OnSalvar.InvokeAsync(medico);
+        medico = new Medico();
+    }
+}

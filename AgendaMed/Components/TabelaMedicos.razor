@@ -1,0 +1,26 @@
+<div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">CRM</th>
+                <th scope="col">Especialidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Medicos)
+            {
+                <tr>
+                    <td>@m.Nome</td>
+                    <td>@m.Crm</td>
+                    <td>@m.Especialidade</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter]
+    public List<Medico> Medicos { get; set; } = new();
+}
