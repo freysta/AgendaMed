@@ -15,7 +15,8 @@ public class Program
             .AddInteractiveServerComponents();
 
         // Banco MySQL: a string de conexão fica no appsettings.json
-        builder.Services.AddDbContext<AppDbContext>(options =>
+        // Cada operação do CRUD usa seu próprio contexto, sem compartilhar edições pendentes.
+        builder.Services.AddDbContextFactory<AppDbContext>(options =>
             options.UseMySQL(builder.Configuration.GetConnectionString("DefaultConnection")!));
 
         var app = builder.Build();

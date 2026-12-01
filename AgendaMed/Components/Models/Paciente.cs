@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AgendaMed.Components.Models.Validations;
 
 namespace AgendaMed.Components.Models
 {
@@ -12,7 +13,7 @@ namespace AgendaMed.Components.Models
         public string Nome { get; set; } = "";
 
         [Required(ErrorMessage = "Informe o CPF.")]
-        [RegularExpression(@"^\d{3}\.\d{3}\.\d{3}-\d{2}$", ErrorMessage = "Use o formato 000.000.000-00.")]
+        [CpfValido]
         public string Cpf { get; set; } = "";
 
         [Required(ErrorMessage = "Informe o e-mail.")]
@@ -21,7 +22,7 @@ namespace AgendaMed.Components.Models
         public string Email { get; set; } = "";
 
         [Required(ErrorMessage = "Informe o telefone.")]
-        [RegularExpression(@"^\(\d{2}\) \d{4,5}-\d{4}$", ErrorMessage = "Use o formato (00) 00000-0000.")]
+        [RegularExpression(@"\A\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}\z", ErrorMessage = "Informe o DDD e o telefone com no mínimo 10 e no máximo 11 números.")]
         public string Telefone { get; set; } = "";
 
         // Um paciente tem várias consultas

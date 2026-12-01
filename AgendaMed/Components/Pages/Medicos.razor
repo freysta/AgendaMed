@@ -1,5 +1,5 @@
 @page "/medicos"
-@inject AppDbContext Db
+@inject IDbContextFactory<AppDbContext> DbFactory
 
 <CabecalhoPagina Titulo="Médicos" Subtitulo="Profissionais que atendem na clínica." />
 
@@ -11,10 +11,18 @@
     </div>
 }
 
+@if (erro != null)
+{
+    <div class="alert alert-danger alert-dismissible" role="alert">
+        @erro
+        <button type="button" class="btn-close" aria-label="Fechar" @onclick="() => erro = null"></button>
+    </div>
+}
+
 <div class="row g-4">
     <div class="col-lg-4">
         <Cartao Titulo="Cadastrar médico">
-            <FormMedico OnSalvar="AdicionarMedico" />
+            <FormMedico @key="versaoFormulario" OnSalvar="AdicionarMedico" />
         </Cartao>
     </div>
     <div class="col-lg-8">
@@ -33,7 +41,7 @@
                 }
                 else
                 {
-                    <TabelaMedicos Medicos="MedicosFiltrados" />
+                    <TabelaMedicos Medicos="MedicosFiltrados" OnExcluir="ExcluirMedico" />
                 }
             }
         </Cartao>
@@ -44,6 +52,16 @@
     private List<Medico> medicos = new();
     private string busca = "";
     private string? mensagem;
+    private string? erro;
+    private int versaoFormulario;
+
+    [SupplyParameterFromQuery(Name = "atualizado")]
+    public bool Atualizado { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Atualizado) mensagem = "Médico atualizado.";
+    }
 
     private List<Medico> MedicosFiltrados => string.IsNullOrWhiteSpace(busca)
         ? medicos
@@ -59,14 +77,59 @@
 
     private async Task CarregarMedicos()
     {
-        medicos = await Db.Medicos.OrderBy(m => m.Nome).ToListAsync();
+        await using var db = await DbFactory.CreateDbContextAsync();
+        medicos = await db.Medicos.AsNoTracking().OrderBy(m => m.Nome).ToListAsync();
     }
 
     private async Task AdicionarMedico(Medico novoMedico)
     {
-        Db.Medicos.Add(novoMedico);
-        await Db.SaveChangesAsync();
+        mensagem = null;
+        erro = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        db.Medicos.Add(novoMedico);
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            erro = "Não foi possível cadastrar o médico. Confira os dados e tente novamente.";
+            return;
+        }
+        versaoFormulario++;
         await CarregarMedicos();
         mensagem = $"Médico {novoMedico.Nome} cadastrado.";
+    }
+
+    private async Task ExcluirMedico(Medico medico)
+    {
+        mensagem = null;
+        erro = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        if (await db.Consultas.AnyAsync(c => c.MedicoId == medico.Id))
+        {
+            erro = $"{medico.Nome} tem consultas vinculadas. Exclua as consultas antes.";
+            return;
+        }
+
+        var registro = await db.Medicos.FindAsync(medico.Id);
+        if (registro == null)
+        {
+            erro = "Este médico já foi excluído.";
+            await CarregarMedicos();
+            return;
+        }
+
+        db.Medicos.Remove(registro);
+        try
+        {
+            await db.SaveChangesAsync();
+            mensagem = $"Médico {medico.Nome} excluído.";
+        }
+        catch (DbUpdateException)
+        {
+            erro = "Não foi possível excluir o médico. Atualize a lista e verifique se existem consultas vinculadas.";
+        }
+        await CarregarMedicos();
     }
 }
