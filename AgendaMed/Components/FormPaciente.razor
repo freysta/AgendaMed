@@ -26,13 +26,27 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Salvar paciente</button>
+    @ChildContent
 </EditForm>
 
 @code {
+    // Na tela de editar, a página passa o paciente que veio do banco
+    [Parameter]
+    public Paciente? Paciente { get; set; }
+
+    // Botões extras ao lado do Salvar (ex.: "Cancelar" na tela de editar)
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
     [Parameter]
     public EventCallback<Paciente> OnSalvar { get; set; }
 
     private Paciente paciente = new();
+
+    protected override void OnInitialized()
+    {
+        paciente = Paciente ?? new Paciente();
+    }
 
     private async Task HandleValidSubmit()
     {
