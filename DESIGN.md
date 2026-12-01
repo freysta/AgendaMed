@@ -58,7 +58,7 @@ Copie de `Components/Pages/Pacientes.razor`. O esqueleto é:
 
 ```razor
 @page "/medicos"
-@inject AppDbContext Db
+@inject IDbContextFactory<AppDbContext> DbFactory
 
 <CabecalhoPagina Titulo="Médicos" Subtitulo="Profissionais que atendem na clínica." />
 

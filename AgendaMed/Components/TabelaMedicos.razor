@@ -5,15 +5,20 @@
                 <th scope="col">Nome</th>
                 <th scope="col">CRM</th>
                 <th scope="col">Especialidade</th>
+                <th scope="col" class="text-end">Ações</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var m in Medicos)
             {
-                <tr>
+                <tr @key="m.Id">
                     <td>@m.Nome</td>
                     <td>@m.Crm</td>
                     <td>@m.Especialidade</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" href="medicos/editar/@m.Id">Editar</a>
+                        <BotaoExcluir OnConfirmar="() => OnExcluir.InvokeAsync(m)" />
+                    </td>
                 </tr>
             }
         </tbody>
@@ -23,4 +28,7 @@
 @code {
     [Parameter]
     public List<Medico> Medicos { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<Medico> OnExcluir { get; set; }
 }

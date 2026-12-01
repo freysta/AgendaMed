@@ -20,6 +20,6 @@
 **Telas previstas:**
 1. Início: nome, finalidade e quantidade de pacientes, médicos e consultas.
 2. Pacientes: cadastro e listagem, com editar e excluir (CRUD completo).
-3. Médicos: cadastro e listagem.
+3. Médicos: cadastro e listagem, com editar e excluir (CRUD completo).
 4. Consultas: cadastro e listagem mostrando o nome do paciente e do médico, com editar e excluir.
 5. Detalhes da consulta (`/consultas/{id}`): dados de uma única consulta.

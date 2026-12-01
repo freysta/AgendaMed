@@ -1,0 +1,81 @@
+@page "/medicos/editar/{Id:int}"
+@inject IDbContextFactory<AppDbContext> DbFactory
+@inject NavigationManager Navegacao
+
+<CabecalhoPagina Titulo="Editar médico" Subtitulo="Atualize os dados e salve as alterações." />
+
+@if (erro != null)
+{
+    <div class="alert alert-danger" role="alert">@erro</div>
+}
+
+@if (carregando)
+{
+    <p class="text-muted">Carregando...</p>
+}
+else if (medico == null)
+{
+    <div class="alert alert-warning">Médico não encontrado.</div>
+    <a class="btn btn-outline-secondary" href="medicos">Voltar</a>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <Cartao Titulo="Dados do médico">
+                <FormMedico @key="medico" Medico="medico" OnSalvar="SalvarMedico">
+                    <a class="btn btn-outline-secondary ms-2" href="medicos">Cancelar</a>
+                </FormMedico>
+            </Cartao>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Medico? medico;
+    private bool carregando = true;
+    private string? erro;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        carregando = true;
+        erro = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        // Sem rastreamento: cancelar ou sair da página não deixa alterações pendentes.
+        medico = await db.Medicos.AsNoTracking().SingleOrDefaultAsync(p => p.Id == Id);
+        carregando = false;
+    }
+
+    private async Task SalvarMedico(Medico editado)
+    {
+        erro = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var registro = await db.Medicos.FindAsync(editado.Id);
+        if (registro == null)
+        {
+            medico = null;
+            return;
+        }
+
+        registro.Nome = editado.Nome;
+        registro.Crm = editado.Crm;
+        registro.Especialidade = editado.Especialidade;
+
+        try
+        {
+            await db.SaveChangesAsync();
+            Navegacao.NavigateTo("medicos?atualizado=true");
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            erro = "Este registro foi alterado ou excluído por outra pessoa. Volte à lista e tente novamente.";
+        }
+        catch (DbUpdateException)
+        {
+            erro = "Não foi possível salvar o médico. Confira os dados e tente novamente.";
+        }
+    }
+}

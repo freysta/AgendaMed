@@ -1,8 +1,13 @@
 @page "/pacientes/editar/{Id:int}"
-@inject AppDbContext Db
+@inject IDbContextFactory<AppDbContext> DbFactory
 @inject NavigationManager Navegacao
 
-<CabecalhoPagina Titulo="Editar paciente" />
+<CabecalhoPagina Titulo="Editar paciente" Subtitulo="Atualize os dados e salve as alterações." />
+
+@if (erro != null)
+{
+    <div class="alert alert-danger" role="alert">@erro</div>
+}
 
 @if (carregando)
 {
@@ -18,7 +23,7 @@ else
     <div class="row g-4">
         <div class="col-lg-6">
             <Cartao Titulo="Dados do paciente">
-                <FormPaciente Paciente="paciente" OnSalvar="SalvarPaciente">
+                <FormPaciente @key="paciente" Paciente="paciente" OnSalvar="SalvarPaciente">
                     <a class="btn btn-outline-secondary ms-2" href="pacientes">Cancelar</a>
                 </FormPaciente>
             </Cartao>
@@ -32,17 +37,46 @@ else
 
     private Paciente? paciente;
     private bool carregando = true;
+    private string? erro;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
-        paciente = await Db.Pacientes.FindAsync(Id);
+        carregando = true;
+        erro = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        // Sem rastreamento: cancelar ou sair da página não deixa alterações pendentes.
+        paciente = await db.Pacientes.AsNoTracking().SingleOrDefaultAsync(p => p.Id == Id);
         carregando = false;
     }
 
-    private async Task SalvarPaciente(Paciente pacienteEditado)
+    private async Task SalvarPaciente(Paciente editado)
     {
-        // O paciente veio do Db, então o EF já sabe o que mudou: basta salvar
-        await Db.SaveChangesAsync();
-        Navegacao.NavigateTo("pacientes");
+        erro = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var registro = await db.Pacientes.FindAsync(editado.Id);
+        if (registro == null)
+        {
+            paciente = null;
+            return;
+        }
+
+        registro.Nome = editado.Nome;
+        registro.Cpf = editado.Cpf;
+        registro.Email = editado.Email;
+        registro.Telefone = editado.Telefone;
+
+        try
+        {
+            await db.SaveChangesAsync();
+            Navegacao.NavigateTo("pacientes?atualizado=true");
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            erro = "Este registro foi alterado ou excluído por outra pessoa. Volte à lista e tente novamente.";
+        }
+        catch (DbUpdateException)
+        {
+            erro = "Não foi possível salvar o paciente. Confira os dados e tente novamente.";
+        }
     }
 }

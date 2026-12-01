@@ -12,7 +12,7 @@
         <tbody>
             @foreach (var p in Pacientes)
             {
-                <tr>
+                <tr @key="p.Id">
                     <td>@p.Nome</td>
                     <td>@p.Cpf</td>
                     <td>@p.Email</td>
