@@ -1,0 +1,55 @@
+@page "/medicos"
+@inject AppDbContext Db
+
+<CabecalhoPagina Titulo="Médicos" Subtitulo="Profissionais que atendem na clínica." />
+
+@if (mensagem != null)
+{
+    <div class="alert alert-success alert-dismissible" role="status">
+        @mensagem
+        <button type="button" class="btn-close" aria-label="Fechar" @onclick="() => mensagem = null"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <Cartao Titulo="Cadastrar médico">
+            <FormMedico OnSalvar="AdicionarMedico" />
+        </Cartao>
+    </div>
+    <div class="col-lg-8">
+        <Cartao Titulo="Médicos cadastrados">
+            @if (medicos.Count == 0)
+            {
+                <p class="text-muted text-center py-4 mb-0">Nenhum médico cadastrado.</p>
+            }
+            else
+            {
+                <TabelaMedicos Medicos="medicos" />
+            }
+        </Cartao>
+    </div>
+</div>
+
+@code {
+    private List<Medico> medicos = new();
+    private string? mensagem;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CarregarMedicos();
+    }
+
+    private async Task CarregarMedicos()
+    {
+        medicos = await Db.Medicos.OrderBy(m => m.Nome).ToListAsync();
+    }
+
+    private async Task AdicionarMedico(Medico novoMedico)
+    {
+        Db.Medicos.Add(novoMedico);
+        await Db.SaveChangesAsync();
+        await CarregarMedicos();
+        mensagem = $"Médico {novoMedico.Nome} cadastrado.";
+    }
+}
