@@ -1,24 +1,26 @@
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th scope="col">Nome</th>
-            <th scope="col">CPF</th>
-            <th scope="col">E-mail</th>
-            <th scope="col">Telefone</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var p in Pacientes)
-        {
+<div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
             <tr>
-                <td>@p.Nome</td>
-                <td>@p.Cpf</td>
-                <td>@p.Email</td>
-                <td>@p.Telefone</td>
+                <th scope="col">Nome</th>
+                <th scope="col">CPF</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Telefone</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var p in Pacientes)
+            {
+                <tr>
+                    <td>@p.Nome</td>
+                    <td>@p.Cpf</td>
+                    <td>@p.Email</td>
+                    <td>@p.Telefone</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 
 @code {
     [Parameter]

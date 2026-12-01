@@ -1,25 +1,24 @@
 ﻿@page "/"
 @inject AppDbContext Db
 
-<PageTitle>AgendaMed</PageTitle>
-
-<h1>AgendaMed</h1>
-<p class="lead mb-4">Agendamento de consultas para clínicas: cadastre pacientes e médicos e marque as consultas entre eles.</p>
+<CabecalhoPagina Titulo="Bem-vindo ao AgendaMed" Subtitulo="Agendamento de consultas para clínicas: cadastre pacientes e médicos e marque as consultas entre eles.">
+    <a class="btn btn-primary" href="pacientes">Cadastrar paciente</a>
+</CabecalhoPagina>
 
 <div class="row g-3">
     <div class="col-md-4">
         <Cartao Titulo="Pacientes">
-            <p class="display-6 mb-0">@totalPacientes</p>
+            <p class="numero-resumo mb-0">@totalPacientes</p>
         </Cartao>
     </div>
     <div class="col-md-4">
         <Cartao Titulo="Médicos">
-            <p class="display-6 mb-0">@totalMedicos</p>
+            <p class="numero-resumo mb-0">@totalMedicos</p>
         </Cartao>
     </div>
     <div class="col-md-4">
         <Cartao Titulo="Consultas">
-            <p class="display-6 mb-0">@totalConsultas</p>
+            <p class="numero-resumo mb-0">@totalConsultas</p>
         </Cartao>
     </div>
 </div>

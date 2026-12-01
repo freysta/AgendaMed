@@ -1,19 +1,55 @@
-html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+/* ===== Padrão visual do AgendaMed (ver DESIGN.md) =====
+   Troque as cores só aqui: o resto do sistema usa estas variáveis. */
+:root {
+    --am-primaria: #0f766e;        /* verde-azulado: botões principais, links */
+    --am-primaria-escura: #115e59; /* hover dos botões, menu lateral */
+    --am-fundo: #f4f7f7;           /* fundo das páginas */
+    --bs-link-color-rgb: 15, 118, 110;
+    --bs-link-hover-color-rgb: 17, 94, 89;
 }
 
-a, .btn-link {
-    color: #006bb7;
+html, body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--am-fundo);
 }
 
 .btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+    --bs-btn-bg: var(--am-primaria);
+    --bs-btn-border-color: var(--am-primaria);
+    --bs-btn-hover-bg: var(--am-primaria-escura);
+    --bs-btn-hover-border-color: var(--am-primaria-escura);
+    --bs-btn-active-bg: var(--am-primaria-escura);
+    --bs-btn-active-border-color: var(--am-primaria-escura);
+    --bs-btn-disabled-bg: var(--am-primaria);
+    --bs-btn-disabled-border-color: var(--am-primaria);
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: var(--am-primaria);
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(15, 118, 110, .45);
+}
+
+/* Cartões sem borda e com sombra leve, em todas as telas */
+.card {
+    border: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+/* Cabeçalho das tabelas em cinza, texto pequeno e maiúsculo */
+.table thead th {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--bs-secondary-color);
+    font-weight: 600;
+}
+
+/* Número grande dos cartões de resumo da página inicial */
+.numero-resumo {
+    font-size: 2.25rem;
+    font-weight: 600;
+    color: var(--am-primaria);
+    line-height: 1;
 }
 
 .content {
