@@ -6,6 +6,7 @@
                 <th scope="col">CPF</th>
                 <th scope="col">E-mail</th>
                 <th scope="col">Telefone</th>
+                <th scope="col" class="text-end">Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -16,6 +17,10 @@
                     <td>@p.Cpf</td>
                     <td>@p.Email</td>
                     <td>@p.Telefone</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" href="pacientes/editar/@p.Id">Editar</a>
+                        <BotaoExcluir OnConfirmar="() => OnExcluir.InvokeAsync(p)" />
+                    </td>
                 </tr>
             }
         </tbody>
@@ -25,4 +30,7 @@
 @code {
     [Parameter]
     public List<Paciente> Pacientes { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<Paciente> OnExcluir { get; set; }
 }
