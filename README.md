@@ -25,8 +25,6 @@ Mudou um model? Gere uma migration nova: `dotnet ef migrations add NomeDaMudanca
 | `Components` | Componentes reutilizáveis: `CabecalhoPagina` e `Cartao` (ChildContent), `TabelaPacientes` ([Parameter]), `FormPaciente` (EventCallback) |
 | `Migrations` | Gerado pelo `dotnet ef`, não editar à mão |
 
-**O que falta e como fazer:** siga o [ROTEIRO.md](ROTEIRO.md) (passo a passo com código, commits e testes).
-
 **Visual:** siga o [DESIGN.md](DESIGN.md) (cores, botões, formulários, tabelas e modelos de tela).
 
 Siga o padrão de `Pacientes.razor` + `FormPaciente.razor` + `TabelaPacientes.razor` nas telas novas.
@@ -42,16 +40,15 @@ Cada integrante explica na apresentação o código que fez.
 - [x] Página inicial com a quantidade de registros
 - [x] Pacientes: cadastrar e listar
 - [x] Componentes `Cartao`, `CabecalhoPagina`, `FormPaciente`, `TabelaPacientes`
-- [x] Padrão visual ([DESIGN.md](DESIGN.md)) e roteiro ([ROTEIRO.md](ROTEIRO.md))
+- [x] Padrão visual ([DESIGN.md](DESIGN.md))
 
-### Integrante 2: Médicos e CRUD de Pacientes (ROTEIRO, seção 4)
+### Integrante 2: Médicos e CRUD de Pacientes
 - [x] Tela `/medicos`: cadastrar e listar (`FormMedico` + `TabelaMedicos`, igual Pacientes)
 - [x] Pacientes: editar e excluir (completa o CRUD)
 - [x] Componente `BotaoExcluir` com confirmação, avisando a página por `EventCallback`, usado em Pacientes e Consultas
 - [x] Link de Médicos no NavMenu
 
-### Integrante 3: Consultas (ROTEIRO, seção 5)
-- [ ] Tela `/consultas`: cadastrar (escolher paciente e médico em `InputSelect`) e listar mostrando o **nome** do paciente e do médico (`Include`), editar e excluir
-- [ ] Tela `/consultas/{id:int}` com os detalhes de uma consulta
-- [ ] Link de Consultas no NavMenu
-- [ ] Ensaiar os dados de exemplo da apresentação (ROTEIRO, seção 7)
+### Consultas (CRUD completo e detalhes)
+- [x] Tela `/consultas`: cadastrar (escolher paciente e médico em `InputSelect`) e listar mostrando o **nome** do paciente e do médico (`Include`), editar e excluir
+- [x] Tela `/consultas/{id:int}` com os detalhes de uma consulta
+- [x] Link de Consultas no NavMenu
