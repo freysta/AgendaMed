@@ -1,0 +1,38 @@
+﻿@page "/"
+@inject AppDbContext Db
+
+<PageTitle>AgendaMed</PageTitle>
+
+<h1>AgendaMed</h1>
+<p class="lead mb-4">Agendamento de consultas para clínicas: cadastre pacientes e médicos e marque as consultas entre eles.</p>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <Cartao Titulo="Pacientes">
+            <p class="display-6 mb-0">@totalPacientes</p>
+        </Cartao>
+    </div>
+    <div class="col-md-4">
+        <Cartao Titulo="Médicos">
+            <p class="display-6 mb-0">@totalMedicos</p>
+        </Cartao>
+    </div>
+    <div class="col-md-4">
+        <Cartao Titulo="Consultas">
+            <p class="display-6 mb-0">@totalConsultas</p>
+        </Cartao>
+    </div>
+</div>
+
+@code {
+    private int totalPacientes;
+    private int totalMedicos;
+    private int totalConsultas;
+
+    protected override async Task OnInitializedAsync()
+    {
+        totalPacientes = await Db.Pacientes.CountAsync();
+        totalMedicos = await Db.Medicos.CountAsync();
+        totalConsultas = await Db.Consultas.CountAsync();
+    }
+}

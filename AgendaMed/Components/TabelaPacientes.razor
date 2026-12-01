@@ -1,0 +1,26 @@
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">CPF</th>
+            <th scope="col">E-mail</th>
+            <th scope="col">Telefone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Pacientes)
+        {
+            <tr>
+                <td>@p.Nome</td>
+                <td>@p.Cpf</td>
+                <td>@p.Email</td>
+                <td>@p.Telefone</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter]
+    public List<Paciente> Pacientes { get; set; } = new();
+}

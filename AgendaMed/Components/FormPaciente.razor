@@ -1,0 +1,43 @@
+<EditForm Model="paciente" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label" for="form-pac-nome">Nome</label>
+        <InputText id="form-pac-nome" class="form-control" @bind-Value="paciente.Nome" />
+        <ValidationMessage For="@(() => paciente.Nome)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-pac-cpf">CPF</label>
+        <InputText id="form-pac-cpf" class="form-control" placeholder="000.000.000-00" @bind-Value="paciente.Cpf" />
+        <ValidationMessage For="@(() => paciente.Cpf)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-pac-email">E-mail</label>
+        <InputText id="form-pac-email" class="form-control" @bind-Value="paciente.Email" />
+        <ValidationMessage For="@(() => paciente.Email)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-pac-tel">Telefone</label>
+        <InputText id="form-pac-tel" class="form-control" placeholder="(00) 00000-0000" @bind-Value="paciente.Telefone" />
+        <ValidationMessage For="@(() => paciente.Telefone)" class="text-danger" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar paciente</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public EventCallback<Paciente> OnSalvar { get; set; }
+
+    private Paciente paciente = new();
+
+    private async Task HandleValidSubmit()
+    {
+        // O formulário só valida e avisa o pai; quem grava no banco é a página
+        await OnSalvar.InvokeAsync(paciente);
+        paciente = new Paciente();
+    }
+}
