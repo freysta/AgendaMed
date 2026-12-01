@@ -10,7 +10,11 @@
 
         <div class="mb-3">
             <label class="form-label" for="form-pac-cpf">CPF</label>
-            <InputText id="form-pac-cpf" class="form-control" placeholder="000.000.000-00" @bind-Value="paciente.Cpf" />
+            <InputText id="form-pac-cpf" class="form-control" inputmode="numeric" data-mascara="cpf" placeholder="Digite os 11 números do CPF" readonly="@(Paciente is not null)" @bind-Value="paciente.Cpf" />
+            @if (Paciente is not null)
+            {
+                <div class="form-text">O CPF não pode ser alterado após o cadastro.</div>
+            }
             <ValidationMessage For="@(() => paciente.Cpf)" class="text-danger" />
         </div>
 
@@ -22,7 +26,7 @@
 
         <div class="mb-3">
             <label class="form-label" for="form-pac-tel">Telefone</label>
-            <InputText id="form-pac-tel" class="form-control" placeholder="(00) 00000-0000" @bind-Value="paciente.Telefone" />
+            <InputText id="form-pac-tel" class="form-control" inputmode="tel" autocomplete="tel-national" data-mascara="telefone" placeholder="Digite o DDD e o número" @bind-Value="paciente.Telefone" />
             <ValidationMessage For="@(() => paciente.Telefone)" class="text-danger" />
         </div>
 

@@ -44,7 +44,6 @@ else
         carregando = true;
         erro = null;
         await using var db = await DbFactory.CreateDbContextAsync();
-        // Sem rastreamento: cancelar ou sair da página não deixa alterações pendentes.
         paciente = await db.Pacientes.AsNoTracking().SingleOrDefaultAsync(p => p.Id == Id);
         carregando = false;
     }
@@ -61,7 +60,6 @@ else
         }
 
         registro.Nome = editado.Nome;
-        registro.Cpf = editado.Cpf;
         registro.Email = editado.Email;
         registro.Telefone = editado.Telefone;
 
