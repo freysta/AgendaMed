@@ -1,0 +1,52 @@
+@page "/consultas/editar/{Id:int}"
+@inject AppDbContext Db
+@inject NavigationManager Navegacao
+
+<CabecalhoPagina Titulo="Editar consulta" />
+
+@if (carregando)
+{
+    <p class="text-muted">Carregando...</p>
+}
+else if (consulta == null)
+{
+    <div class="alert alert-warning">Consulta não encontrada.</div>
+    <a class="btn btn-outline-secondary" href="consultas">Voltar</a>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <Cartao Titulo="Dados da consulta">
+                <FormConsulta Consulta="consulta" Pacientes="pacientes" Medicos="medicos" OnSalvar="SalvarConsulta">
+                    <a class="btn btn-outline-secondary ms-2" href="consultas">Cancelar</a>
+                </FormConsulta>
+            </Cartao>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Consulta? consulta;
+    private List<Paciente> pacientes = new();
+    private List<Medico> medicos = new();
+    private bool carregando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        pacientes = await Db.Pacientes.OrderBy(p => p.Nome).ToListAsync();
+        medicos = await Db.Medicos.OrderBy(m => m.Nome).ToListAsync();
+        consulta = await Db.Consultas.FindAsync(Id);
+        carregando = false;
+    }
+
+    private async Task SalvarConsulta(Consulta consultaEditada)
+    {
+        // A consulta veio do Db, então o EF já sabe o que mudou: basta salvar
+        await Db.SaveChangesAsync();
+        Navegacao.NavigateTo("consultas");
+    }
+}
