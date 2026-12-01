@@ -1,0 +1,24 @@
+@if (!confirmando)
+{
+    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => confirmando = true">Excluir</button>
+}
+else
+{
+    <span class="text-danger small me-1">Excluir?</span>
+    <button type="button" class="btn btn-sm btn-danger" @onclick="Confirmar">Sim</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => confirmando = false">Não</button>
+}
+
+@code {
+    [Parameter]
+    public EventCallback OnConfirmar { get; set; }
+
+    private bool confirmando;
+
+    private async Task Confirmar()
+    {
+        confirmando = false;
+        // O botão só avisa; quem exclui do banco é a página
+        await OnConfirmar.InvokeAsync();
+    }
+}

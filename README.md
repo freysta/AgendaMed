@@ -45,10 +45,10 @@ Cada integrante explica na apresentação o código que fez.
 - [x] Padrão visual ([DESIGN.md](DESIGN.md)) e roteiro ([ROTEIRO.md](ROTEIRO.md))
 
 ### Integrante 2: Médicos e CRUD de Pacientes (ROTEIRO, seção 4)
-- [ ] Tela `/medicos`: cadastrar e listar (`FormMedico` + `TabelaMedicos`, igual Pacientes)
-- [ ] Pacientes: editar e excluir (completa o CRUD)
-- [ ] Componente `BotaoExcluir` com confirmação, avisando a página por `EventCallback`, usado em Pacientes e Consultas
-- [ ] Link de Médicos no NavMenu
+- [x] Tela `/medicos`: cadastrar e listar (`FormMedico` + `TabelaMedicos`, igual Pacientes)
+- [x] Pacientes: editar e excluir (completa o CRUD)
+- [x] Componente `BotaoExcluir` com confirmação, avisando a página por `EventCallback`, usado em Pacientes e Consultas
+- [x] Link de Médicos no NavMenu
 
 ### Integrante 3: Consultas (ROTEIRO, seção 5)
 - [ ] Tela `/consultas`: cadastrar (escolher paciente e médico em `InputSelect`) e listar mostrando o **nome** do paciente e do médico (`Include`), editar e excluir

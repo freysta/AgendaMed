@@ -1,0 +1,48 @@
+@page "/pacientes/editar/{Id:int}"
+@inject AppDbContext Db
+@inject NavigationManager Navegacao
+
+<CabecalhoPagina Titulo="Editar paciente" />
+
+@if (carregando)
+{
+    <p class="text-muted">Carregando...</p>
+}
+else if (paciente == null)
+{
+    <div class="alert alert-warning">Paciente não encontrado.</div>
+    <a class="btn btn-outline-secondary" href="pacientes">Voltar</a>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <Cartao Titulo="Dados do paciente">
+                <FormPaciente Paciente="paciente" OnSalvar="SalvarPaciente">
+                    <a class="btn btn-outline-secondary ms-2" href="pacientes">Cancelar</a>
+                </FormPaciente>
+            </Cartao>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Paciente? paciente;
+    private bool carregando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        paciente = await Db.Pacientes.FindAsync(Id);
+        carregando = false;
+    }
+
+    private async Task SalvarPaciente(Paciente pacienteEditado)
+    {
+        // O paciente veio do Db, então o EF já sabe o que mudou: basta salvar
+        await Db.SaveChangesAsync();
+        Navegacao.NavigateTo("pacientes");
+    }
+}

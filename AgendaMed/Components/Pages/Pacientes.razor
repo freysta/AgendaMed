@@ -11,6 +11,14 @@
     </div>
 }
 
+@if (erro != null)
+{
+    <div class="alert alert-danger alert-dismissible" role="alert">
+        @erro
+        <button type="button" class="btn-close" aria-label="Fechar" @onclick="() => erro = null"></button>
+    </div>
+}
+
 <div class="row g-4">
     <div class="col-lg-4">
         <Cartao Titulo="Cadastrar paciente">
@@ -25,7 +33,7 @@
             }
             else
             {
-                <TabelaPacientes Pacientes="pacientes" />
+                <TabelaPacientes Pacientes="pacientes" OnExcluir="ExcluirPaciente" />
             }
         </Cartao>
     </div>
@@ -34,6 +42,7 @@
 @code {
     private List<Paciente> pacientes = new();
     private string? mensagem;
+    private string? erro;
 
     protected override async Task OnInitializedAsync()
     {
@@ -51,5 +60,23 @@
         await Db.SaveChangesAsync();
         await CarregarPacientes();
         mensagem = $"Paciente {novoPaciente.Nome} cadastrado.";
+    }
+
+    private async Task ExcluirPaciente(Paciente paciente)
+    {
+        mensagem = null;
+        erro = null;
+
+        // O banco não deixa apagar paciente com consulta (DeleteBehavior.Restrict)
+        if (await Db.Consultas.AnyAsync(c => c.PacienteId == paciente.Id))
+        {
+            erro = $"{paciente.Nome} tem consultas marcadas. Exclua as consultas antes.";
+            return;
+        }
+
+        Db.Pacientes.Remove(paciente);
+        await Db.SaveChangesAsync();
+        await CarregarPacientes();
+        mensagem = $"Paciente {paciente.Nome} excluído.";
     }
 }
