@@ -1,0 +1,80 @@
+@page "/consultas"
+@inject AppDbContext Db
+
+<CabecalhoPagina Titulo="Consultas" Subtitulo="Agendamento de consultas entre pacientes e médicos." />
+
+@if (mensagem != null)
+{
+    <div class="alert alert-success alert-dismissible" role="status">
+        @mensagem
+        <button type="button" class="btn-close" aria-label="Fechar" @onclick="() => mensagem = null"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <Cartao Titulo="Marcar consulta">
+            @if (pacientes.Count == 0 || medicos.Count == 0)
+            {
+                <p class="text-muted mb-0">
+                    Cadastre ao menos um <a href="pacientes">paciente</a> e um <a href="medicos">médico</a> antes de marcar consultas.
+                </p>
+            }
+            else
+            {
+                <FormConsulta Pacientes="pacientes" Medicos="medicos" OnSalvar="AdicionarConsulta" />
+            }
+        </Cartao>
+    </div>
+    <div class="col-lg-8">
+        <Cartao Titulo="Consultas marcadas">
+            @if (consultas.Count == 0)
+            {
+                <p class="text-muted text-center py-4 mb-0">Nenhuma consulta marcada.</p>
+            }
+            else
+            {
+                <TabelaConsultas Consultas="consultas" OnExcluir="ExcluirConsulta" />
+            }
+        </Cartao>
+    </div>
+</div>
+
+@code {
+    private List<Consulta> consultas = new();
+    private List<Paciente> pacientes = new();
+    private List<Medico> medicos = new();
+    private string? mensagem;
+
+    protected override async Task OnInitializedAsync()
+    {
+        pacientes = await Db.Pacientes.OrderBy(p => p.Nome).ToListAsync();
+        medicos = await Db.Medicos.OrderBy(m => m.Nome).ToListAsync();
+        await CarregarConsultas();
+    }
+
+    private async Task CarregarConsultas()
+    {
+        consultas = await Db.Consultas
+            .Include(c => c.Paciente)
+            .Include(c => c.Medico)
+            .OrderBy(c => c.DataHora)
+            .ToListAsync();
+    }
+
+    private async Task AdicionarConsulta(Consulta novaConsulta)
+    {
+        Db.Consultas.Add(novaConsulta);
+        await Db.SaveChangesAsync();
+        await CarregarConsultas();
+        mensagem = "Consulta marcada com sucesso.";
+    }
+
+    private async Task ExcluirConsulta(Consulta consulta)
+    {
+        Db.Consultas.Remove(consulta);
+        await Db.SaveChangesAsync();
+        await CarregarConsultas();
+        mensagem = "Consulta excluída.";
+    }
+}

@@ -71,8 +71,8 @@ Cada integrante explica na apresentação o código que fez.
 - [x] Link de Médicos no NavMenu
 
 ### Integrante 3: Consultas
-- [ ] Integrar o componente `BotaoExcluir` na tela de Consultas
-- [ ] Tela `/consultas`: cadastrar (escolher paciente e médico em `InputSelect`) e listar mostrando o **nome** do paciente e do médico (`Include`), editar e excluir
-- [ ] Tela `/consultas/{id:int}` com os detalhes de uma consulta
-- [ ] Link de Consultas no NavMenu
+- [x] Integrar o componente `BotaoExcluir` na tela de Consultas
+- [x] Tela `/consultas`: cadastrar (escolher paciente e médico em `InputSelect`) e listar mostrando o **nome** do paciente e do médico (`Include`), editar e excluir
+- [x] Tela `/consultas/{id:int}` com os detalhes de uma consulta
+- [x] Link de Consultas no NavMenu
 - [ ] Ensaiar os dados de exemplo da apresentação
