@@ -1,0 +1,73 @@
+@page "/consultas/{Id:int}"
+@inject AppDbContext Db
+
+<CabecalhoPagina Titulo="Consulta" Subtitulo="@(consulta?.DataHora?.ToString("dd/MM/yyyy HH:mm"))">
+    @if (consulta != null)
+    {
+        <a class="btn btn-outline-primary me-2" href="consultas/editar/@consulta.Id">Editar</a>
+    }
+    <a class="btn btn-outline-secondary" href="consultas">Voltar</a>
+</CabecalhoPagina>
+
+@if (carregando)
+{
+    <p class="text-muted">Carregando...</p>
+}
+else if (consulta == null)
+{
+    <div class="alert alert-warning">Consulta não encontrada.</div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <Cartao Titulo="Dados da consulta">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Data e hora</dt>
+                    <dd class="col-sm-8">@consulta.DataHora?.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-4">Paciente</dt>
+                    <dd class="col-sm-8">@consulta.Paciente?.Nome</dd>
+
+                    <dt class="col-sm-4">Telefone</dt>
+                    <dd class="col-sm-8">@consulta.Paciente?.Telefone</dd>
+
+                    <dt class="col-sm-4">Médico</dt>
+                    <dd class="col-sm-8">@consulta.Medico?.Nome (@consulta.Medico?.Especialidade)</dd>
+
+                    <dt class="col-sm-4">CRM</dt>
+                    <dd class="col-sm-8">@consulta.Medico?.Crm</dd>
+
+                    <dt class="col-sm-4">Observações</dt>
+                    <dd class="col-sm-8">
+                        @if (string.IsNullOrWhiteSpace(consulta.Observacoes))
+                        {
+                            <span class="text-muted">Nenhuma observação.</span>
+                        }
+                        else
+                        {
+                            @consulta.Observacoes
+                        }
+                    </dd>
+                </dl>
+            </Cartao>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Consulta? consulta;
+    private bool carregando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        consulta = await Db.Consultas
+            .Include(c => c.Paciente)
+            .Include(c => c.Medico)
+            .FirstOrDefaultAsync(c => c.Id == Id);
+        carregando = false;
+    }
+}

@@ -1,0 +1,75 @@
+<EditForm Model="consulta" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label" for="form-con-paciente">Paciente</label>
+        <InputSelect id="form-con-paciente" class="form-select" @bind-Value="consulta.PacienteId">
+            <option value="0">Selecione o paciente...</option>
+            @foreach (var p in Pacientes)
+            {
+                <option value="@p.Id">@p.Nome</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="@(() => consulta.PacienteId)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-con-medico">Médico</label>
+        <InputSelect id="form-con-medico" class="form-select" @bind-Value="consulta.MedicoId">
+            <option value="0">Selecione o médico...</option>
+            @foreach (var m in Medicos)
+            {
+                <option value="@m.Id">@m.Nome (@m.Especialidade)</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="@(() => consulta.MedicoId)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-con-datahora">Data e hora</label>
+        <InputDate id="form-con-datahora" Type="InputDateType.DateTimeLocal" class="form-control" @bind-Value="consulta.DataHora" />
+        <ValidationMessage For="@(() => consulta.DataHora)" class="text-danger" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="form-con-obs">Observações</label>
+        <InputTextArea id="form-con-obs" class="form-control" rows="3" placeholder="Opcional" @bind-Value="consulta.Observacoes" />
+        <ValidationMessage For="@(() => consulta.Observacoes)" class="text-danger" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar consulta</button>
+    @ChildContent
+</EditForm>
+
+@code {
+    [Parameter]
+    public Consulta? Consulta { get; set; }
+
+    [Parameter]
+    public List<Paciente> Pacientes { get; set; } = new();
+
+    [Parameter]
+    public List<Medico> Medicos { get; set; } = new();
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public EventCallback<Consulta> OnSalvar { get; set; }
+
+    private Consulta consulta = new();
+
+    protected override void OnInitialized()
+    {
+        consulta = Consulta ?? new Consulta();
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        await OnSalvar.InvokeAsync(consulta);
+        if (Consulta == null)
+        {
+            consulta = new Consulta();
+        }
+    }
+}
